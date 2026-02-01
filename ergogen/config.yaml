@@ -1,3 +1,53 @@
+presets:
+  # These presets provide different layout options
+  # Select a preset in the `units` section below
+  # Note: The appropriate switch footprint will still need to be set in the `pcb` section
+  mx:
+    # Key and keycap measures
+    kx: u # spacing between key centers (X-axis)
+    ky: u # spacing between key centers (Y-axis)
+    ks: 19 # horizontal space between columns (default: 19)
+    kp: 19 # vertical padding between keys (deafult: 19)
+    kcow: 14 # key cutout hole width (cherry: 14, choc: 13.8)
+    kcoh: 14 # key cutout hole height (cherry: 14, choc: 13.8)
+    keycw: 18 # keycap width (cherry: 18, choc: 17.5)
+    keych: 18 # keycap height (cherry: 18, choc: 16.5)
+    led_pos_x: 0 # Led X position relative to the switch center
+    led_pos_y: 4.75 # Led Y position relative to the switch center
+    led_rotation: 180 # Led rotation
+    vertical_underglow_shift: -0.5 kp # How much to shift underglow leds tied to keys
+    vertical_diode_shift: 1.325 # How much to shift to avoid overlap
+    horizontal_diode_shift: 7.4
+    diode_rotation: 0 # Diode rotation
+    switch_rotation: 180 # Hotswap north, led south
+  choc_v1:
+    # Key and keycap measures
+    kx: cx # spacing between key centers (X-axis)
+    ky: cy # spacing between key centers (Y-axis)
+    ks: 18.5 # horizontal space between columns (default: 19)
+    kp: 17.5 # vertical padding between keys (deafult: 19)
+    kcow: 13.8 # key cutout hole width (cherry, choc v2: 14, choc v1: 13.8)
+    kcoh: 13.8 # key cutout hole height (cherry, choc v2: 14, choc v1: 13.8)
+    keycw: 17.5 # keycap width (cherry: 18, choc: 17.5)
+    keych: 16.5 # keycap height (cherry: 18, choc: 16.5)
+    led_pos_x: 0 # Led X position relative to the switch center
+    led_pos_y: 4.7 # Led Y position relative to the switch center
+    led_rotation: 0 # Led rotation
+    vertical_underglow_shift: -kp + 7.8  # How much to shift underglow leds tied to keys
+    vertical_diode_shift: 1.5 # How much to shift to avoid overlap
+    horizontal_diode_shift: -0.5 kcow - 0.85
+    diode_rotation: -180 # Diode rotation
+    switch_rotation: 180 # Hotswap south, led north
+  choc_v2:
+    # Key and keycap measures
+    $extends: presets.choc_v1
+    kx: u # spacing between key centers (X-axis)
+    ky: u # spacing between key centers (Y-axis)
+    ks: 19 # horizontal space between columns (default: 19)
+    kp: 19 # vertical padding between keys (deafult: 19)
+    keycw: 18 # keycap width (cherry: 18, choc: 17.5)
+    keych: 18 # keycap height (cherry: 18, choc: 16.5)
+
 units:
   px: cx + 2
   py: cy + 2
@@ -19,37 +69,169 @@ units:
   caseBorder: 1.5
   screwThreadRadius: 0.5
   screwPCBRadius: 4.0
+
+  # The following statements will make the content of the preset
+  # available in the units context
+  $extends: presets.mx
+
+  hand_rotation: 0
+
+  # Physical measures
+  screw_radius: 1.1 # M2 screws
+  screw_diameter: screw_radius * 2
+  screw_head_radius: 2.05
+  screw_head_diameter: screw_head_radius * 2
+  spacer_radius: 2.15 # M2 standoffs
+  spacer_diameter: spacer_radius * 2
+  fillet_radius: 0.5
+  pwr_trace_width: 0.25
+  gnd_trace_width: 0.25
+  signal_trace_width: 0.15
+  via_size: 0.56 # JLCPCB min 0.56 | KiCad default 0.8
+  via_drill: 0.3 # JLCPCB min 0.3 | KiCad default 0.4
+
+  # Case variables
+  case_wall_thickness: 1.2
+  pcb_to_case_wall_tolerance: 0.25
+  bottom_plate_thickness: 1.0
+  top_plate_thickness: 1.6
+  internal_distance_between_plates: 4
+
+  # Thumb splay
+  splay_thumb_middle: 15
+  splay_thumb_far: 15
 points:
   key:
     padding: cy + spacing
     spread: cx + spacing
   zones:
     matrix:
+      # key:
+      #   tags: 
+      #     - matrix_key
       columns:
         first:
           key:
             stagger: 0
             column_net: P020 
+          rows:
+            num.key:
+              led_prev: LED_30
+              led_next: LED_31
+            top.key:
+              led_prev: LED_29
+              led_next: LED_30
+            home.key:
+              led_prev: LED_28
+              led_next: LED_29
+            bottom.key:
+              led_prev: LED_27
+              led_next: LED_28
+            mod.key:
+              led_prev: LED_26
+              led_next: LED_27
         second:
           key:
             stagger: 0
             column_net: P022 
+          rows:
+            num.key:
+              led_prev: LED_21
+              led_next: LED_22
+            top.key:
+              led_prev: LED_22
+              led_next: LED_23
+            home.key:
+              led_prev: LED_23
+              led_next: LED_24
+            bottom.key:
+              led_prev: LED_24
+              led_next: LED_25
+            mod.key:
+              led_prev: LED_25
+              led_next: LED_26
         third:
           key:
             stagger: 7
             column_net: P024
+          rows:
+            num.key:
+              led_prev: LED_20
+              led_next: LED_21
+            top.key:
+              led_prev: LED_19
+              led_next: LED_20
+            home.key:
+              led_prev: LED_18
+              led_next: LED_19
+            bottom.key:
+              led_prev: LED_17
+              led_next: LED_18
+            mod.key:
+              led_prev: LED_16
+              led_next: LED_17
+
         fourth:
           key:
             stagger: 5
             column_net: P100 
+          rows:
+            num.key:
+              led_prev: LED_11
+              led_next: LED_12
+            top.key:
+              led_prev: LED_12
+              led_next: LED_13
+            home.key:
+              led_prev: LED_13
+              led_next: LED_14
+            bottom.key:
+              led_prev: LED_14
+              led_next: LED_15
+            mod.key:
+              led_prev: LED_15
+              led_next: LED_16
         fifth:
           key:
             stagger: -6
             column_net: P011
+          rows:
+            num.key:
+              led_prev: LED_10
+              led_next: LED_11
+            top.key:
+              led_prev: LED_09
+              led_next: LED_10
+            home.key:
+              led_prev: LED_08
+              led_next: LED_09
+            bottom.key:
+              led_prev: LED_07
+              led_next: LED_08
+            mod.key:
+              led_prev: LED_06
+              led_next: LED_07
         sixth:
           key:
             stagger: -3.0
             column_net: P017
+          rows:
+            num.key:
+              led_prev: LED_01
+              led_next: LED_02
+            top.key:
+              led_prev: LED_02
+              led_next: LED_03
+            home.key:
+              led_prev: LED_03
+              led_next: LED_04
+            bottom.key:
+              led_prev: LED_04
+              led_next: LED_05
+            mod.key:
+              led_prev: LED_05
+              led_next: LED_06
+
       rows:
         mod:
           row_net: P113
@@ -246,8 +428,8 @@ pcbs:
       main:
         outline: board_left
     footprints:
-      choc_hotswap:
-        what: choc
+      mx_hotswap:
+        what: mx
         where: /^matrix_.*/
         params:
           keycaps: true
@@ -258,6 +440,27 @@ pcbs:
         adjust:
         # Rotate the key switches upside-down (easier to fit controller that way)
           rotate: 180
+      per_key_leds:
+        what: led_sk6812mini-e
+        where: /^matrix/
+        params:
+          P1: VCC
+          P2: "{{key.led_next}}" #DOUT
+          P3: GND
+          P4: "{{key.led_prev}}" #DIN
+          reversible: true
+          reverse_mount: true
+          include_traces_vias: true
+          via_size: via_size
+          via_drill: via_drill
+          include_keepout: false
+          include_courtyard: false
+          signal_trace_width: signal_trace_width
+          gnd_trace_width: gnd_trace_width
+          vcc_trace_width: pwr_trace_width
+        adjust:
+          shift: [led_pos_x, led_pos_y]
+          rotate: led_rotation
       # Main diodes
       diode_main:
         what: diode
