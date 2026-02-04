@@ -1,0 +1,106 @@
+(footprint "L0420"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at -0.508 0.381 180)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "b05ec23c-df7a-4cca-b5b5-915f56ec011f")
+		(effects
+			(font
+				(size 0.801967 0.801967)
+				(thickness 0.087033)
+			)
+			(justify right top)
+		)
+	)
+	(property "Value" "10uH"
+		(at 0 -0.254 180)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "3ef57714-3627-47e0-b744-bcbc7a721437")
+		(effects
+			(font
+				(size 0.57532 0.57532)
+				(thickness 0.05968)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e6977b0a-519a-4744-b8ec-225d9951ae2c")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "753e03d0-21c7-414c-9e93-95fd08ce9e1a")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_line
+		(start -0.68 -1.95)
+		(end 0.68 -1.95)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "714cd4b6-5b72-4505-b0e7-ea2d62404013")
+	)
+	(fp_line
+		(start 0.68 1.95)
+		(end -0.68 1.95)
+		(stroke
+			(width 0.127)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "cd9c9068-5049-43ad-b3c1-4dc05e055d61")
+	)
+	(fp_poly
+		(pts
+			(xy -1.905 1.905) (xy 1.905 1.905) (xy 1.905 -1.905) (xy -1.905 -1.905)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.CrtYd")
+		(uuid "3e2eecf2-465d-4c10-9934-22a0fd87b916")
+	)
+	(pad "1" smd rect
+		(at -1.6 0 90)
+		(size 4.2 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.0508)
+		(solder_paste_margin 0)
+		(thermal_bridge_angle 0)
+		(uuid "7bc03abc-ed64-442a-a90a-3beec7116a96")
+	)
+	(pad "2" smd rect
+		(at 1.6 0 90)
+		(size 4.2 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0.0508)
+		(solder_paste_margin 0)
+		(thermal_bridge_angle 0)
+		(uuid "3c90d946-15c5-4d71-a1bc-6487f0557e86")
+	)
+	(embedded_fonts no)
+)
